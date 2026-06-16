@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+internal import Combine
 
 struct FocusPreset: Identifiable, Hashable, Codable {
     let id: UUID
@@ -41,25 +42,6 @@ struct FocusPresetsScreenView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    HStack(alignment: .top) {
-                        Text("TRACK YOUR\nFOCUS TIME")
-                            .font(.system(size: 35, weight: .bold, design: .rounded))
-                            .multilineTextAlignment(.leading)
-
-                        Spacer()
-
-                        Button(isEditing ? "Done" : "Edit") {
-                            withAnimation(.easeInOut(duration: 0.2)) {
-                                isEditing.toggle()
-                            }
-                        }
-                        .font(.subheadline.weight(.semibold))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 7)
-                        .background(Color(.systemGray5))
-                        .clipShape(Capsule())
-                    }
-
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(presets) { preset in
                             Button {
@@ -96,11 +78,21 @@ struct FocusPresetsScreenView: View {
                     Spacer(minLength: 80)
                 }
                 .padding(.horizontal, 16)
-                .padding(.top, 12)
+                .padding(.top, 8)
                 .padding(.bottom, 100)
             }
         }
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("Focus Time")
+        .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(isEditing ? "Done" : "Edit") {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        isEditing.toggle()
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -264,7 +256,7 @@ struct CustomBottomBar: View {
                 )
             }
             .padding(.horizontal, 6)
-            .padding(.vertical, 6)
+            .padding(.vertical, 10)
             .background(Color(.label))
             .clipShape(Capsule())
 
@@ -282,7 +274,7 @@ struct CustomBottomBar: View {
             .accessibilityLabel("Add")
         }
         .padding(.horizontal, 16)
-        .padding(.bottom, 8)
+        .padding(.bottom, 12)
     }
 }
 
@@ -310,9 +302,11 @@ private struct TabButton: View {
             }
             .foregroundStyle(isSelected ? Color(.label) : Color(.systemGray4))
             .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .padding(.vertical, 10)
+            .frame(minHeight: 44)
             .background(isSelected ? Color(.systemBackground) : Color.clear)
             .clipShape(Capsule())
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
@@ -328,6 +322,7 @@ struct TimerScreenView: View {
     let onEndEarly: () -> Void
     @State private var showEndConfirmation = false
     @State private var wasRunningBeforeConfirmation = false
+    @State private var motivationMessage = "You are building discipline one minute at a time."
 
     private var progress: Double {
         guard totalSeconds > 0 else { return 0 }
@@ -341,9 +336,73 @@ struct TimerScreenView: View {
         return String(format: "%02d:%02d", minutes, seconds)
     }
 
+    private var totalMinutesLabel: String {
+        "\(max(totalSeconds / 60, 1))min"
+    }
+
+    private var estimatedFinishLabel: String {
+        let finishDate = Date.now.addingTimeInterval(TimeInterval(max(remainingSeconds, 0)))
+        let formatter = DateFormatter()
+        formatter.dateFormat = "h:mm a"
+        return "EST: \(formatter.string(from: finishDate))"
+    }
+
+    private let motivationPool = [
+        "Small progress is still progress.",
+        "Protect your attention. It is your superpower.",
+        "Stay here. Finish this block strong.",
+        "One focused session can change your day.",
+        "Consistency beats intensity.",
+        "Deep work now, freedom later.",
+        "Your future self will thank you for this session.",
+        "Focus is a muscle. This is your rep.",
+        "One task. One timer. One win.",
+        "You do not need motivation, just momentum.",
+        "Every minute of focus compounds.",
+        "Less noise, more results.",
+        "Be where your feet are.",
+        "Quiet mind, sharp output.",
+        "Do the hard thing first.",
+        "This block is building your discipline.",
+        "Attention is your most valuable asset.",
+        "Keep going, you are in the zone.",
+        "A calm pace still gets you there.",
+        "Show up for this moment.",
+        "Finish this sprint with intention.",
+        "No rush, just steady focus.",
+        "You are closer than you think.",
+        "Choose progress over perfection.",
+        "Your work deserves full presence.",
+        "One focused block beats hours of distraction.",
+        "Stay with the process.",
+        "Today is shaped by this choice.",
+        "Keep your promise to yourself.",
+        "Breathe, then continue.",
+        "Effort now, ease later.",
+        "You are training consistency.",
+        "Focus turns ideas into outcomes.",
+        "Distraction is expensive. Stay locked in.",
+        "This is where real progress happens.",
+        "Protect the next five minutes.",
+        "You are doing better than you feel.",
+        "Slow and focused is powerful.",
+        "Complete this block and celebrate.",
+        "Do not break the streak.",
+        "Stay on task. You can do this.",
+        "One step more. Then another.",
+        "The goal is presence, not pressure.",
+        "Small wins build big confidence.",
+        "Keep your energy where it matters.",
+        "Clarity comes after commitment.",
+        "Give this task your best attention.",
+        "Discipline is self-respect in action.",
+        "Focus first. Everything else later.",
+        "You are becoming who you said you would be.",
+    ]
+
     var body: some View {
         GeometryReader { proxy in
-            let ringSize = max(260, min(proxy.size.width - 40, 420))
+            let ringSize = max(230, min(proxy.size.width - 70, 360))
             let timerFontSize = max(52, min(ringSize * 0.22, 84))
 
             ZStack {
@@ -351,24 +410,44 @@ struct TimerScreenView: View {
                     .ignoresSafeArea()
 
                 VStack(spacing: 0) {
-                    Spacer()
+                    Spacer(minLength: 40)
 
                     ZStack {
                         FocusTickRing(progress: progress, ringSize: ringSize)
                         VStack(spacing: 6) {
+                            Text(presetName)
+                                .font(.system(size: 20, weight: .semibold, design: .rounded))
+                                .foregroundStyle(Color.white.opacity(0.48))
+
                             Text(formattedRemaining)
                                 .font(.system(size: timerFontSize, weight: .semibold, design: .rounded))
                                 .monospacedDigit()
                                 .foregroundStyle(.white)
 
-                            Text(presetName.lowercased())
-                                .font(.system(size: 22, weight: .semibold, design: .rounded))
+                            Text(totalMinutesLabel)
+                                .font(.system(size: 20, weight: .semibold, design: .rounded))
+                                .foregroundStyle(Color.white.opacity(0.48))
+
+                            Text(estimatedFinishLabel)
+                                .font(.system(size: 16, weight: .semibold, design: .rounded))
                                 .foregroundStyle(Color.white.opacity(0.48))
                         }
                     }
                     .frame(maxWidth: .infinity)
+                    .padding(.bottom, 20)
 
-                    Spacer()
+                    Text(motivationMessage)
+                        .font(.system(size: 15, weight: .medium, design: .rounded))
+                        .foregroundStyle(Color.white.opacity(0.75))
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(Color.white.opacity(0.08))
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 24)
+
+                    Spacer(minLength: 40)
 
                     Text("long press to end early")
                         .font(.system(size: 20, weight: .semibold, design: .rounded))
@@ -385,6 +464,12 @@ struct TimerScreenView: View {
             }
         }
         .toolbar(.hidden, for: .navigationBar)
+        .onAppear {
+            setRandomMotivation()
+        }
+        .onReceive(Timer.publish(every: 30, on: .main, in: .common).autoconnect()) { _ in
+            setRandomMotivation()
+        }
         .alert("End focus session?", isPresented: $showEndConfirmation) {
             Button("Stop", role: .destructive) {
                 onEndEarly()
@@ -398,6 +483,12 @@ struct TimerScreenView: View {
             }
         } message: {
             Text("You can stop now or continue focusing.")
+        }
+    }
+
+    private func setRandomMotivation() {
+        if let candidate = motivationPool.randomElement() {
+            motivationMessage = candidate
         }
     }
 }
