@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		9A1F0A5A2B7C4D6E8F00100B /* EmberLiveActivityExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 9A1F0A5A2B7C4D6E8F001003 /* EmberLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		83DEB0B22FDC2BF30004B513 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,12 +25,34 @@
 			remoteGlobalIDString = 83DEB0A12FDC2BF20004B513;
 			remoteInfo = Ember;
 		};
+		9A1F0A5A2B7C4D6E8F001005 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83DEB09A2FDC2BF20004B513 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9A1F0A5A2B7C4D6E8F001001;
+			remoteInfo = EmberLiveActivityExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9A1F0A5A2B7C4D6E8F00100A /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				9A1F0A5A2B7C4D6E8F00100B /* EmberLiveActivityExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		83DEB0A22FDC2BF20004B513 /* Ember.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ember.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		83DEB0B12FDC2BF30004B513 /* EmberTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EmberTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		83DEB0BB2FDC2BF30004B513 /* EmberUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EmberUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A1F0A5A2B7C4D6E8F001003 /* EmberLiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EmberLiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -43,6 +69,11 @@
 		83DEB0BE2FDC2BF30004B513 /* EmberUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = EmberUITests;
+			sourceTree = "<group>";
+		};
+		9A1F0A5A2B7C4D6E8F001004 /* EmberLiveActivityExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = EmberLiveActivityExtension;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,6 +100,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9A1F0A5A2B7C4D6E8F001008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -76,6 +114,7 @@
 			isa = PBXGroup;
 			children = (
 				83DEB0A42FDC2BF20004B513 /* Ember */,
+				9A1F0A5A2B7C4D6E8F001004 /* EmberLiveActivityExtension */,
 				83DEB0B42FDC2BF30004B513 /* EmberTests */,
 				83DEB0BE2FDC2BF30004B513 /* EmberUITests */,
 				83DEB0A32FDC2BF20004B513 /* Products */,
@@ -86,6 +125,7 @@
 			isa = PBXGroup;
 			children = (
 				83DEB0A22FDC2BF20004B513 /* Ember.app */,
+				9A1F0A5A2B7C4D6E8F001003 /* EmberLiveActivityExtension.appex */,
 				83DEB0B12FDC2BF30004B513 /* EmberTests.xctest */,
 				83DEB0BB2FDC2BF30004B513 /* EmberUITests.xctest */,
 			);
@@ -102,10 +142,12 @@
 				83DEB09E2FDC2BF20004B513 /* Sources */,
 				83DEB09F2FDC2BF20004B513 /* Frameworks */,
 				83DEB0A02FDC2BF20004B513 /* Resources */,
+				9A1F0A5A2B7C4D6E8F00100A /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				9A1F0A5A2B7C4D6E8F001006 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				83DEB0A42FDC2BF20004B513 /* Ember */,
@@ -163,6 +205,28 @@
 			productReference = 83DEB0BB2FDC2BF30004B513 /* EmberUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		9A1F0A5A2B7C4D6E8F001001 /* EmberLiveActivityExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A1F0A5A2B7C4D6E8F001002 /* Build configuration list for PBXNativeTarget "EmberLiveActivityExtension" */;
+			buildPhases = (
+				9A1F0A5A2B7C4D6E8F001007 /* Sources */,
+				9A1F0A5A2B7C4D6E8F001008 /* Frameworks */,
+				9A1F0A5A2B7C4D6E8F001009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				9A1F0A5A2B7C4D6E8F001004 /* EmberLiveActivityExtension */,
+			);
+			name = EmberLiveActivityExtension;
+			packageProductDependencies = (
+			);
+			productName = EmberLiveActivityExtension;
+			productReference = 9A1F0A5A2B7C4D6E8F001003 /* EmberLiveActivityExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +248,9 @@
 						CreatedOnToolsVersion = 26.5;
 						TestTargetID = 83DEB0A12FDC2BF20004B513;
 					};
+					9A1F0A5A2B7C4D6E8F001001 = {
+						CreatedOnToolsVersion = 26.5;
+					};
 				};
 			};
 			buildConfigurationList = 83DEB09D2FDC2BF20004B513 /* Build configuration list for PBXProject "Ember" */;
@@ -201,6 +268,7 @@
 			projectRoot = "";
 			targets = (
 				83DEB0A12FDC2BF20004B513 /* Ember */,
+				9A1F0A5A2B7C4D6E8F001001 /* EmberLiveActivityExtension */,
 				83DEB0B02FDC2BF30004B513 /* EmberTests */,
 				83DEB0BA2FDC2BF30004B513 /* EmberUITests */,
 			);
@@ -223,6 +291,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		83DEB0B92FDC2BF30004B513 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9A1F0A5A2B7C4D6E8F001009 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -253,6 +328,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9A1F0A5A2B7C4D6E8F001007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -265,6 +347,11 @@
 			isa = PBXTargetDependency;
 			target = 83DEB0A12FDC2BF20004B513 /* Ember */;
 			targetProxy = 83DEB0BC2FDC2BF30004B513 /* PBXContainerItemProxy */;
+		};
+		9A1F0A5A2B7C4D6E8F001006 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9A1F0A5A2B7C4D6E8F001001 /* EmberLiveActivityExtension */;
+			targetProxy = 9A1F0A5A2B7C4D6E8F001005 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -399,6 +486,8 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_NSSupportsLiveActivities[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_NSSupportsLiveActivities[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -447,6 +536,8 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_NSSupportsLiveActivities[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_NSSupportsLiveActivities[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -583,6 +674,54 @@
 			};
 			name = Release;
 		};
+		9A1F0A5A2B7C4D6E8F00100C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = QRJ3LKR8B4;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/EmberLiveActivityExtension-Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.entrupy.abdul.EmberLiveActivityExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match Development *";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9A1F0A5A2B7C4D6E8F00100D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = QRJ3LKR8B4;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/EmberLiveActivityExtension-Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.entrupy.abdul.EmberLiveActivityExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match Development *";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -618,6 +757,15 @@
 			buildConfigurations = (
 				83DEB0CC2FDC2BF30004B513 /* Debug */,
 				83DEB0CD2FDC2BF30004B513 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9A1F0A5A2B7C4D6E8F001002 /* Build configuration list for PBXNativeTarget "EmberLiveActivityExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A1F0A5A2B7C4D6E8F00100C /* Debug */,
+				9A1F0A5A2B7C4D6E8F00100D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
